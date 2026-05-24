@@ -9,6 +9,8 @@ import '../../features/auth/presentation/screens/otp_screen.dart';
 import '../../features/auth/presentation/screens/register_screen.dart';
 import '../../features/auth/presentation/screens/splash_screen.dart';
 import '../../features/dashboard/presentation/screens/dashboard_screen.dart';
+import '../../features/seasons/presentation/screens/create_season_screen.dart';
+import '../../features/seasons/presentation/screens/seasons_list_screen.dart';
 import 'route_paths.dart';
 
 /// Global GoRouter provider with auth route guards.
@@ -34,6 +36,12 @@ final routerProvider = Provider<GoRouter>((ref) {
 
       if (location == RoutePaths.dashboard && !isAuthenticated) {
         if (isSignupPending) return RoutePaths.register;
+        return RoutePaths.login;
+      }
+
+      if ((location == RoutePaths.seasons ||
+              location == RoutePaths.seasonsCreate) &&
+          !isAuthenticated) {
         return RoutePaths.login;
       }
 
@@ -97,6 +105,16 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: RoutePaths.dashboard,
         name: 'dashboard',
         builder: (context, state) => const DashboardScreen(),
+      ),
+      GoRoute(
+        path: RoutePaths.seasons,
+        name: 'seasons',
+        builder: (context, state) => const SeasonsListScreen(),
+      ),
+      GoRoute(
+        path: RoutePaths.seasonsCreate,
+        name: 'seasonsCreate',
+        builder: (context, state) => const CreateSeasonScreen(),
       ),
     ],
     errorBuilder: (context, state) => Scaffold(

@@ -30,6 +30,11 @@ final class ValidationException extends ApiException {
   const ValidationException(super.message, {super.statusCode, super.errors});
 }
 
+/// Thrown when the server returns 409 Conflict.
+final class ConflictException extends ApiException {
+  const ConflictException(super.message, {super.statusCode, super.errors});
+}
+
 /// Thrown for unexpected or unhandled API errors.
 final class UnknownApiException extends ApiException {
   const UnknownApiException(super.message, {super.statusCode, super.errors});

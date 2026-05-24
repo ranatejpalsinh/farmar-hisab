@@ -213,10 +213,10 @@ farmar_hisab/
 
 | Action | Backend API | Mobile Status |
 |--------|-------------|---------------|
-| List seasons | `GET /seasons` | ⬜ Not started |
-| Create season | `POST /seasons` | ⬜ Not started |
-| Get active season | `GET /seasons/active` | ⬜ Not started |
-| Close season | `POST /seasons/{id}/close` | ⬜ Not started |
+| List seasons | `GET /seasons` | ✅ Wired |
+| Create season | `POST /seasons` | ✅ Wired |
+| Get active season | `GET /seasons/active` | ✅ Wired |
+| Close season | `POST /seasons/{id}/close` | ✅ Wired |
 
 **States:** `active` | `closed`. One active season per user.
 
@@ -441,7 +441,7 @@ ApiResponse<T> {
 3. ⬜ **Dashboard shell** — bottom nav or drawer, active season context
 4. ⬜ **Farms module** — list, add, edit, delete, labour assignment
 5. ⬜ **Labours module** — list, add, edit, delete
-6. ⬜ **Seasons module** — create, list, close, active season selector
+6. ✅ **Seasons module** — create, list, close, active season selector
 7. ⬜ **Crops module** — CRUD within season + share % config
 8. ⬜ **Transactions** — expense, income (with share calc UI), upad
 9. ⬜ **Labour ledger & settlement** — ledger screen, summary cards
@@ -493,7 +493,7 @@ ApiResponse<T> {
 | 4 | **Dashboard** | §5.2 | 🔄 In progress | Placeholder with logout |
 | 5 | **Farms** | §5.3 | ⬜ Remaining | CRUD + labour assignment UI |
 | 6 | **Labours** | §5.4 | ⬜ Remaining | CRUD + ledger view |
-| 7 | **Seasons** | §5.5 | ⬜ Remaining | Create, list, close, active selector |
+| 7 | **Seasons** | §5.5 | ✅ Completed | List, create, close, active card on dashboard |
 | 8 | **Crops + share %** | §5.6 | ⬜ Remaining | CRUD + season_crop_labour_shares UI |
 | 9 | **Expenses** | §5.7 | ⬜ Remaining | Owner + labour expense forms |
 | 10 | **Income + share calc** | §5.7 | ⬜ Remaining | Auto-load %, override, calculate |
@@ -508,8 +508,8 @@ ApiResponse<T> {
 | Area | Completed | Remaining | Progress |
 |------|-----------|-----------|----------|
 | **App foundation** | 14 | 0 | 100% |
-| **Feature modules** | 3 | 12 | ~20% |
-| **Overall mobile MVP** | — | — | **~25%** |
+| **Feature modules** | 4 | 11 | ~27% |
+| **Overall mobile MVP** | — | — | **~30%** |
 
 *Backend API is ~80% complete. Mobile foundation is ready; feature implementation is the next phase.*
 

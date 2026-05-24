@@ -70,6 +70,9 @@ ApiException mapDioException(DioException error) {
       if (statusCode == 401) {
         return UnauthorizedException(message, statusCode: statusCode);
       }
+      if (statusCode == 409) {
+        return ConflictException(message, statusCode: statusCode, errors: errors);
+      }
       if (statusCode == 422) {
         return ValidationException(
           message,
