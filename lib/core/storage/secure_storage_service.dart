@@ -38,11 +38,29 @@ class SecureStorageService {
     return _storage.delete(key: StorageKeys.signupToken);
   }
 
+  Future<void> savePendingMobile(String mobile) {
+    return _storage.write(key: StorageKeys.pendingMobile, value: mobile);
+  }
+
+  Future<String?> getPendingMobile() {
+    return _storage.read(key: StorageKeys.pendingMobile);
+  }
+
+  Future<void> deletePendingMobile() {
+    return _storage.delete(key: StorageKeys.pendingMobile);
+  }
+
   Future<void> clearAllTokens() async {
     await Future.wait([
       deleteAccessToken(),
       deleteSignupToken(),
+      deletePendingMobile(),
     ]);
+  }
+
+  Future<bool> hasSignupToken() async {
+    final token = await getSignupToken();
+    return token != null && token.isNotEmpty;
   }
 
   Future<bool> hasAccessToken() async {

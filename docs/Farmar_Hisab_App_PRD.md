@@ -161,13 +161,13 @@ farmar_hisab/
 
 | Requirement | Backend API | Mobile Status |
 |-------------|-------------|---------------|
-| Enter 10-digit mobile | `POST /auth/send-otp` | ⬜ UI placeholder only |
-| Verify OTP | `POST /auth/verify-otp` | ⬜ UI placeholder only |
-| New user → complete profile | `POST /auth/complete-profile` (signup token) | ⬜ UI placeholder only |
-| Existing user → dashboard | Returns access token + user | ⬜ Not wired |
+| Enter 10-digit mobile | `POST /auth/send-otp` | ✅ Wired |
+| Verify OTP | `POST /auth/verify-otp` | ✅ Wired |
+| New user → complete profile | `POST /auth/complete-profile` (signup token) | ✅ Wired |
+| Existing user → dashboard | Returns access token + user | ✅ Wired |
 | Persistent session | Secure storage | ✅ Service ready |
-| Logout | `POST /auth/logout` | ⬜ Not implemented |
-| Get current user | `GET /auth/me` | ⬜ Not implemented |
+| Logout | `POST /auth/logout` | ✅ Wired |
+| Get current user | `GET /auth/me` | ✅ Wired |
 
 **Auth token types (Sanctum):**
 
@@ -404,11 +404,11 @@ ApiResponse<T> {
 | `secureStorageProvider` | `SecureStorageService` | `core/storage/secure_storage_service.dart` | ✅ |
 | `dioProvider` | `Dio` | `core/network/dio_client.dart` | ✅ |
 | `routerProvider` | `GoRouter` | `core/routes/app_router.dart` | ✅ |
+| `authRepositoryProvider` | `AuthRepository` | `features/auth/presentation/providers/auth_providers.dart` | ✅ |
+| `authNotifierProvider` | `AuthState` | `features/auth/presentation/providers/auth_providers.dart` | ✅ |
+| `currentUserProvider` | `User?` | `features/auth/presentation/providers/auth_providers.dart` | ✅ |
 
 **Planned providers (per feature):**
-
-* `authStateProvider` / `authRepositoryProvider`
-* `currentUserProvider`
 * `farmsProvider`, `laboursProvider`, `seasonsProvider`
 * `activeSeasonProvider`
 * `expensesProvider`, `incomesProvider`, `upadProvider`
@@ -437,7 +437,7 @@ ApiResponse<T> {
 ### 10.2 Recommended Mobile Build Order
 
 1. ✅ **Project foundation** — architecture, theme, routing, network, storage
-2. ⬜ **Auth module** — wire OTP APIs, auth state, session persistence
+2. ✅ **Auth module** — wire OTP APIs, auth state, session persistence
 3. ⬜ **Dashboard shell** — bottom nav or drawer, active season context
 4. ⬜ **Farms module** — list, add, edit, delete, labour assignment
 5. ⬜ **Labours module** — list, add, edit, delete
@@ -487,10 +487,10 @@ ApiResponse<T> {
 
 | # | Module | PRD Section | Status | Notes |
 |---|--------|-------------|--------|-------|
-| 1 | **Auth — UI placeholders** | §5.1 | ✅ Completed | Splash, Login, OTP, Register screens |
-| 2 | **Auth — API integration** | §5.1 | ⬜ Remaining | send-otp, verify-otp, complete-profile, me, logout |
-| 3 | **Auth — state management** | §5.1 | ⬜ Remaining | AuthNotifier, session restore, router guards |
-| 4 | **Dashboard** | §5.2 | 🔄 In progress | Placeholder only |
+| 1 | **Auth — UI** | §5.1 | ✅ Completed | Splash, Login, OTP (6-box), Register |
+| 2 | **Auth — API integration** | §5.1 | ✅ Completed | send-otp, verify-otp, complete-profile, me, logout |
+| 3 | **Auth — state management** | §5.1 | ✅ Completed | AuthNotifier, session restore, router guards |
+| 4 | **Dashboard** | §5.2 | 🔄 In progress | Placeholder with logout |
 | 5 | **Farms** | §5.3 | ⬜ Remaining | CRUD + labour assignment UI |
 | 6 | **Labours** | §5.4 | ⬜ Remaining | CRUD + ledger view |
 | 7 | **Seasons** | §5.5 | ⬜ Remaining | Create, list, close, active selector |
@@ -508,8 +508,8 @@ ApiResponse<T> {
 | Area | Completed | Remaining | Progress |
 |------|-----------|-----------|----------|
 | **App foundation** | 14 | 0 | 100% |
-| **Feature modules** | 1 | 14 | ~7% |
-| **Overall mobile MVP** | — | — | **~15%** |
+| **Feature modules** | 3 | 12 | ~20% |
+| **Overall mobile MVP** | — | — | **~25%** |
 
 *Backend API is ~80% complete. Mobile foundation is ready; feature implementation is the next phase.*
 
