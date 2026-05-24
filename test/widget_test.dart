@@ -1,30 +1,53 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
-import 'package:farmar_hisab/main.dart';
+import 'package:farmar_hisab/app.dart';
+import 'package:farmar_hisab/core/constants/app_constants.dart';
+import 'package:farmar_hisab/core/storage/secure_storage_service.dart';
+
+/// Test double that avoids platform secure storage calls.
+class FakeSecureStorageService extends SecureStorageService {
+  FakeSecureStorageService() : super(const FlutterSecureStorage());
+
+  String? _accessToken;
+
+  @override
+  Future<void> saveAccessToken(String token) async {
+    _accessToken = token;
+  }
+
+  @override
+  Future<String?> getAccessToken() async => _accessToken;
+
+  @override
+  Future<void> deleteAccessToken() async {
+    _accessToken = null;
+  }
+
+  @override
+  Future<bool> hasAccessToken() async =>
+      _accessToken != null && _accessToken!.isNotEmpty;
+}
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('App builds successfully', (WidgetTester tester) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          secureStorageProvider.overrideWith(
+            (ref) => FakeSecureStorageService(),
+          ),
+        ],
+        child: const FarmarHisabApp(),
+      ),
+    );
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.text(AppConstants.appName), findsOneWidget);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    await tester.pump(AppConstants.splashDelay);
+    await tester.pumpAndSettle();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text('Welcome back'), findsOneWidget);
   });
 }
